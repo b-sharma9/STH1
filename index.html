@@ -76,6 +76,7 @@ blockquote{margin-bottom:22px}
 .revs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;margin-bottom:18px}.revs blockquote{flex:1 1 150px;max-width:340px;margin:0;padding:14px;font-size:15px;line-height:1.5}.revs small{display:block;color:var(--g);font-size:12px;margin:2px 0 6px}.revs .txt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.revs .txt.open{display:block}.revs .chip{font-size:13px;padding:3px 14px;margin:10px 0 0}
 img[alt^="Uttarakhand"]{object-fit:contain!important;background:#000}
 #p{align-items:start}#p img[alt^="Uttar Pradesh"],#p img[alt^="Madhya Pradesh"],#p img[alt^="Uttarakhand"]{aspect-ratio:auto!important;height:auto;background:none!important}
+#p>.pk{transform:none!important;transition:none}
 </style>
 </head>
 <body>
@@ -173,21 +174,12 @@ m.onclick=()=>{const o=t.classList.toggle('open');m.textContent=o?'Read less':'R
 b.replaceChildren(star,name,t,m)})}
 </script>
 <style>
-.flip{perspective:1000px}.turn{position:relative;transform-style:preserve-3d;transition:transform .6s}.flip.on .turn{transform:rotateY(180deg)}
-.turn>.pk{width:100%;backface-visibility:hidden;transition:none}.pk:hover svg,.pk:hover{transform:none}
-.back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;overflow:auto;padding:22px 14px;text-align:center;border:3px double #b8922c;border-radius:40px 40px 12px 12px;background:#14110a}
-.back ul{list-style:none;padding:0;margin:8px 0}.back .chip{margin:4px;display:inline-block;padding:4px 14px;font-size:15px}
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;text-align:center}
 .stats b{display:block;font:700 clamp(2.8rem,9vw,4.5rem)/1.1 Cinzel,serif;color:#f6e3a1;text-shadow:0 1px #c9a32f,0 2px #b08c25,0 3px #94751d,0 4px #786016,0 5px #5c4a10,0 12px 18px #000}
 </style>
 <script>
 {const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const places={amritsar:'Golden Temple|Jallianwala Bagh|Wagah Border',arunachal_pradesh:'Tawang|Sela Pass|Ziro Valley',gujrat:'Dwarka|Somnath|Gir|Statue of Unity',hp:'Shimla|Manali|Dharamshala|Dalhousie',karanataka:'Hampi|Badami|Gokarna|Udupi',kashmir:'Srinagar|Gulmarg|Sonamarg|Pahalgam',kerala:'Kochi|Munnar|Thekkady|Alleppey',madhya_pradesh:'Ujjain|Omkareshwar|Maheshwar',rajasthan2:'Jaipur|Jodhpur|Udaipur|Jaisalmer',south_indian_road_trip:'Mysuru|Ooty|Madurai|Kanyakumari',uttar_pradesh:'Ayodhya|Varanasi',utrakhand:'Char Dham|Rishikesh|Haridwar|Jim Corbett'};
-document.querySelectorAll('#p>.pk').forEach(k=>{const[h,n]=P[k.dataset.i],open=k.onclick,w=document.createElement('div'),t=document.createElement('div'),b=document.createElement('div');
-w.className='flip';t.className='turn';b.className='back';b.inert=true;k.before(w);w.append(t);t.append(k,b);k.onpointermove=k.onpointerleave=null;k.style.transform='';
-b.innerHTML=`<h3>${h}</h3><ul>${(places[n]||'').split('|').map(x=>`<li>${x}</li>`).join('')}</ul><button class="chip">View photo</button><a class="chip" href="#contact">Enquire</a><button class="chip">Turn back</button>`;
-const flip=on=>{w.classList.toggle('on',on);k.inert=on;b.inert=!on};k.onclick=()=>flip(true);const[see,back]=b.querySelectorAll('button');see.onclick=()=>open.call(k);back.onclick=()=>flip(false);
-b.querySelector('a').onclick=()=>{document.getElementById('w').value=h+' tour';flip(false)}});
+document.querySelectorAll('#p>.pk').forEach(k=>k.onpointermove=k.onpointerleave=null);
 const st=document.createElement('section');st.className='stats';st.innerHTML=[[1997,'Serving since',0],[40,'Cars in our fleet',0],[4.8,'Google rating',1]].map(([n,l,d])=>`<div><b data-n="${n}" data-d="${d}">${n.toFixed(d)}</b>${l}</div>`).join('');document.querySelector('.hero').after(st);
 if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const s=performance.now();const go=t=>{const f=Math.min(1,(t-s)/1500);st.querySelectorAll('b').forEach(e=>{const n=+e.dataset.n,from=n>1000?n-60:0;e.textContent=(from+(n-from)*f).toFixed(+e.dataset.d)});if(f<1)requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.4});io.observe(st)}
 }
